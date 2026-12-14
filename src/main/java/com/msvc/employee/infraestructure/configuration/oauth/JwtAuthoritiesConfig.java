@@ -20,11 +20,15 @@ public class JwtAuthoritiesConfig {
 
     @Bean
     JwtAuthenticationConverter jwtAuthenticationConverter() {
-        JwtGrantedAuthoritiesConverter authoritiesConverter = new JwtGrantedAuthoritiesConverter();
-        authoritiesConverter.setAuthoritiesClaimName(AUTHORITIES_CLAIM);
-        authoritiesConverter.setAuthorityPrefix("");
+        JwtGrantedAuthoritiesConverter areasConverter = new JwtGrantedAuthoritiesConverter();
+        areasConverter.setAuthoritiesClaimName(AUTHORITIES_CLAIM);
+        areasConverter.setAuthorityPrefix("");
+        JwtGrantedAuthoritiesConverter scopesConverter = new JwtGrantedAuthoritiesConverter();
         JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
-        converter.setJwtGrantedAuthoritiesConverter(authoritiesConverter);
+        converter.setJwtGrantedAuthoritiesConverter(jwt -> Stream.concat(
+                areasConverter.convert(jwt).stream(),
+                scopesConverter.convert(jwt).stream())
+                .toList());
         return converter;
     }
 
