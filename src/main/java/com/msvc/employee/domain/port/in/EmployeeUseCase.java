@@ -10,7 +10,7 @@ import com.msvc.employee.domain.models.Employee;
 import com.msvc.employee.domain.models.WorkSpace;
 
 public interface EmployeeUseCase {
-    Employee create(Employee employee);
+    Employee create(Employee employee, Set<String> workSpaceIds);
 
     List<Employee> searchAll();
 
@@ -34,7 +34,7 @@ public interface EmployeeUseCase {
 
     void updateAcademicLevel(Long id, AcademicLevel academicLevel);
 
-    void updateWorkSpace(Long id, Set<WorkSpace> workSpaces);
+    void updateWorkSpace(Long id, Set<String> workSpaces);
 
     void deleteEmployee(Long id);
 }

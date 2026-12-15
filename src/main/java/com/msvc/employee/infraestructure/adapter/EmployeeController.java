@@ -35,7 +35,7 @@ public class EmployeeController {
 
     @PostMapping
     public ResponseEntity<EmployeeResponseDto> create(@RequestBody EmployeeResquestDto resquest) {
-        Employee employee = employeeUseCase.create(EmployeeMapper.toModel(resquest));
+        Employee employee = employeeUseCase.create(EmployeeMapper.toModel(resquest), resquest.workSpaceIds());
         return ResponseEntity.status(HttpStatus.CREATED).body(EmployeeMapper.toDto(employee));
     }
 
@@ -106,7 +106,7 @@ public class EmployeeController {
     }
 
     @PatchMapping("/update-workspace/{id}")
-    public ResponseEntity<Void> updateWorkSpace(@PathVariable Long id, @RequestBody Set<WorkSpace> workSpaces) {
+    public ResponseEntity<Void> updateWorkSpace(@PathVariable Long id, @RequestBody Set<String> workSpaces) {
         employeeUseCase.updateWorkSpace(id, workSpaces);
         return ResponseEntity.noContent().build();
     }

@@ -24,11 +24,6 @@ public class EmployeeMapper {
         employee.setRegistrationDate(null);
         employee.setAcademicLevel(toDto.academicLevel());
 
-        Set<WorkSpace> workSpaces = toDto.workSpaceIds() == null
-                ? Set.of()
-                : toDto.workSpaceIds();
-        employee.setWorkSpaces(workSpaces);
-
         return employee;
     }
 

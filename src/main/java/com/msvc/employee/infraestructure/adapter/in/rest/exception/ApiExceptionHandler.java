@@ -2,6 +2,7 @@ package com.msvc.employee.infraestructure.adapter.in.rest.exception;
 
 import com.msvc.employee.domain.exception.EntityNotFoundException;
 import com.msvc.employee.domain.exception.InvalidCredentialsExeption;
+import com.msvc.employee.domain.exception.InvalidWorkSpaceException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -30,6 +31,12 @@ public class ApiExceptionHandler {
     ResponseEntity<ErrorResponse> handleBadRequest(IllegalArgumentException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(new ErrorResponse("BAD_REQUEST", ex.getMessage()));
+    }
+
+    @ExceptionHandler(InvalidWorkSpaceException.class)
+    ResponseEntity<ErrorResponse> handleInvalidWorkSpace(InvalidWorkSpaceException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(new ErrorResponse("INVALID_WORKSPACE", ex.getMessage()));
     }
 
     @ExceptionHandler(Exception.class)

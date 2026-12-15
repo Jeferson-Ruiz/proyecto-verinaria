@@ -2,13 +2,16 @@ package com.msvc.employee.aplication.service;
 
 import java.time.LocalDate;
 import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.msvc.employee.domain.Email;
 import com.msvc.employee.domain.NormalizedText;
 import com.msvc.employee.domain.exception.EntityNotFoundException;
+import com.msvc.employee.domain.exception.InvalidWorkSpaceException;
 import com.msvc.employee.domain.models.AcademicLevel;
 import com.msvc.employee.domain.models.DocumentType;
 import com.msvc.employee.domain.models.Employee;
@@ -36,9 +39,8 @@ public class EmployeeService implements EmployeeUseCase {
 
     @Override
     @Transactional
-    public Employee create(Employee employee) {
-        Set<WorkSpace> workSpaces = resolveWorkSpaces(employee.getWorkSpaces());
-        employee.setWorkSpaces(workSpaces);
+    public Employee create(Employee employee, Set<String> workSpaceIds) {
+        employee.setWorkSpaces(resolveWorkSpaces(workSpaceIds));
         validateEmail(employee.getEmail());
         validateIdentificationNumber(employee.getDocumentNumber().value());
         employee.setActive(true);
@@ -157,7 +159,7 @@ public class EmployeeService implements EmployeeUseCase {
 
     @Override
     @Transactional
-    public void updateWorkSpace(Long id, Set<WorkSpace> workSpaces) {
+    public void updateWorkSpace(Long id, Set<String> workSpaces) {
         Set<WorkSpace> resolved = resolveWorkSpaces(workSpaces);
         Employee employee = searchById(id);
         employee.setWorkSpaces(resolved);
@@ -191,11 +193,19 @@ public class EmployeeService implements EmployeeUseCase {
                 employee.isActive() && employee.isSystemAccess());
     }
 
-    private Set<WorkSpace> resolveWorkSpaces(Set<WorkSpace> workSpaces) {
+    private Set<WorkSpace> resolveWorkSpaces(Set<String> workSpaces) {
         if (workSpaces == null || workSpaces.isEmpty()) {
             return Set.of(WorkSpace.EMPLOYEES);
         }
-        return workSpaces;
+        Set<WorkSpace> resolved = new LinkedHashSet<>();
+        for (String workSpace : workSpaces) {
+            try {
+                resolved.add(WorkSpace.valueOf(workSpace.trim().toUpperCase(Locale.ROOT)));
+            } catch (IllegalArgumentException | NullPointerException e) {
+                throw new InvalidWorkSpaceException(workSpace);
+            }
+        }
+        return resolved;
     }
 
     private void validateIdentificationNumber(String number) {
