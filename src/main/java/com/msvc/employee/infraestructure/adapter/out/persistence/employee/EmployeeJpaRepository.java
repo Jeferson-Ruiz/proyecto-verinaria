@@ -7,6 +7,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface EmployeeJpaRepository extends JpaRepository<EmployeeJpaEntity, Long> {
 
+    Optional<EmployeeJpaEntity> findByCode(String code);
+
     Optional<EmployeeJpaEntity> findByDocumentNumber(String number);
 
     List<EmployeeJpaEntity> findByWorkSpaces(WorkSpace workSpace);

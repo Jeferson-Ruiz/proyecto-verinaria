@@ -67,9 +67,11 @@ public class EmployeeService implements EmployeeUseCase {
     }
 
     @Override
-    public Employee searchById(Long id) {
-        return employeeRepositoryPort.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException(id));
+    public String searchByCode(String code) {
+        Employee employee = employeeRepositoryPort.findByCode(code)
+                .orElseThrow(() -> new EntityNotFoundException(code));
+
+        return employee.getName().value() + employee.getLastName().value();
     }
 
     @Override
@@ -88,21 +90,21 @@ public class EmployeeService implements EmployeeUseCase {
 
     @Override
     public void updateName(Long id, NormalizedText name) {
-        Employee employee = searchById(id);
+        Employee employee = employeeRepositoryPort.findById(id).orElseThrow();
         employee.setName(name);
         employeeRepositoryPort.save(employee);
     }
 
     @Override
     public void updateLastName(Long id, NormalizedText lastName) {
-        Employee employee = searchById(id);
+        Employee employee = findById(id);
         employee.setLastName(lastName);
         employeeRepositoryPort.save(employee);
     }
 
     @Override
     public void updateDocumentType(Long id, DocumentType documentType) {
-        Employee employee = searchById(id);
+        Employee employee = findById(id);
         employee.setDocumentType(documentType);
         employeeRepositoryPort.save(employee);
     }
@@ -110,7 +112,7 @@ public class EmployeeService implements EmployeeUseCase {
     @Override
     @Transactional
     public void updateEmail(Long id, Email email) {
-        Employee employee = searchById(id);
+        Employee employee = findById(id);
         validateEmail(email);
         employee.setEmail(email);
         employeeRepositoryPort.save(employee);
@@ -123,7 +125,7 @@ public class EmployeeService implements EmployeeUseCase {
     @Override
     @Transactional
     public void updateActive(Long id, boolean status) {
-        Employee employee = searchById(id);
+        Employee employee = findById(id);
         employee.setActive(status);
         employeeRepositoryPort.save(employee);
 
@@ -135,7 +137,7 @@ public class EmployeeService implements EmployeeUseCase {
     @Override
     @Transactional
     public void updateSystemAccess(Long id, boolean access) {
-        Employee employee = searchById(id);
+        Employee employee = findById(id);
         boolean wasAccess = employee.isSystemAccess();
         employee.setSystemAccess(access);
         employeeRepositoryPort.save(employee);
@@ -155,7 +157,7 @@ public class EmployeeService implements EmployeeUseCase {
 
     @Override
     public void updateAcademicLevel(Long id, AcademicLevel academicLevel) {
-        Employee employee = searchById(id);
+        Employee employee = findById(id);
         employee.setAcademicLevel(academicLevel);
         employeeRepositoryPort.save(employee);
     }
@@ -164,7 +166,7 @@ public class EmployeeService implements EmployeeUseCase {
     @Transactional
     public void updateWorkSpace(Long id, Set<String> workSpaces) {
         Set<WorkSpace> resolved = resolveWorkSpaces(workSpaces);
-        Employee employee = searchById(id);
+        Employee employee = findById(id);
         employee.setWorkSpaces(resolved);
         employeeRepositoryPort.save(employee);
         userUseCase.updateWorkSpacesByEmployeeId(id, resolved);
@@ -176,7 +178,7 @@ public class EmployeeService implements EmployeeUseCase {
     @Override
     @Transactional
     public void deleteEmployee(Long id) {
-        Employee employee = searchById(id);
+        Employee employee = findById(id);
         employee.setActive(false);
         employee.setSystemAccess(false);
         employeeRepositoryPort.save(employee);
@@ -223,4 +225,8 @@ public class EmployeeService implements EmployeeUseCase {
         }
     }
 
+    private Employee findById(Long id) {
+        return employeeRepositoryPort.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(id));
+    }
 }

@@ -14,7 +14,7 @@ public interface EmployeeUseCase {
 
     List<Employee> searchAll();
 
-    Employee searchById(Long id);
+    String searchByCode(String code);
 
     Employee searchByDocumentNumber(String number);
 

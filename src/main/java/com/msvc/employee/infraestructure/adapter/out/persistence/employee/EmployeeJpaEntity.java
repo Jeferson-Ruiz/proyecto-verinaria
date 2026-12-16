@@ -31,7 +31,7 @@ public class EmployeeJpaEntity {
     private Long id;
 
     @Column(name = "empl_code", unique = true)
-    private String emplCode;
+    private String code;
 
     @Column(name = "empl_name", nullable = false, length = 50)
     private String name;

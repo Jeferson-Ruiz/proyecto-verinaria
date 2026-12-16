@@ -27,7 +27,7 @@ public class EmployeePersistenceAdapter implements EmployeeRepositoryPort {
     public Employee save(Employee employee) {
         EmployeeJpaEntity entity = new EmployeeJpaEntity();
         entity.setId(employee.getId());
-        entity.setEmplCode(employee.getCode().value());
+        entity.setCode(employee.getCode().value());
         entity.setName(employee.getName().value());
         entity.setLastName(employee.getLastName().value());
         entity.setDocumentType(employee.getDocumentType().name());
@@ -44,6 +44,11 @@ public class EmployeePersistenceAdapter implements EmployeeRepositoryPort {
     @Override
     public Optional<Employee> findById(Long id) {
         return employeeJpaRepository.findById(id).map(this::toDomain);
+    }
+
+    @Override
+    public Optional<Employee> findByCode(String code) {
+        return employeeJpaRepository.findByCode(code).map(this::toDomain);
     }
 
     @Override
@@ -81,11 +86,10 @@ public class EmployeePersistenceAdapter implements EmployeeRepositoryPort {
         Set<WorkSpace> workSpaces = employeeJpaEntity.getWorkSpaces() == null
                 ? Set.of()
                 : employeeJpaEntity.getWorkSpaces();
-                
-        EmployeeCode code = new EmployeeCode(employeeJpaEntity.getEmplCode());
+
         return new Employee(
                 employeeJpaEntity.getId(),
-                code,
+                new EmployeeCode(employeeJpaEntity.getCode()),
                 new NormalizedText(employeeJpaEntity.getName()),
                 new NormalizedText(employeeJpaEntity.getLastName()),
                 DocumentType.valueOf(employeeJpaEntity.getDocumentType()),

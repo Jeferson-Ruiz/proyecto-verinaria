@@ -10,6 +10,8 @@ public interface EmployeeRepositoryPort {
 
     Optional<Employee> findById(Long id);
 
+    Optional<Employee> findByCode(String code);
+
     Optional<Employee> findByIdentificationNumber(String number);
 
     List<Employee> findAll();

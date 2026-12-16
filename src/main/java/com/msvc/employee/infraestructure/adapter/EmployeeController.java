@@ -56,11 +56,10 @@ public class EmployeeController {
                 .stream().map(EmployeeMapper::toDto));
     }
 
-    @GetMapping("/id")
-    public ResponseEntity<String> getById(@RequestParam("id") Long id) {
-        Employee employee = employeeUseCase.searchById(id);
-        String employeeData = employee.getName().value() + employee.getLastName().value();
-        return ResponseEntity.ok(employeeData);
+    @GetMapping("/code")
+    public ResponseEntity<String> getByCode(@RequestParam("code") String code) {
+        String employee = employeeUseCase.searchByCode(code);
+        return ResponseEntity.ok(employee);
     }
 
     @PatchMapping("/update-name/{id}")

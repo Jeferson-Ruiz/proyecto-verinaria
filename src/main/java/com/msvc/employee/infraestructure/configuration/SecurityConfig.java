@@ -21,8 +21,8 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.GET, "/employee/id")
-                                .hasAnyAuthority("SCOPE_employee.read", "ADMIN", "HUMAN_RESOURCES")
+                        .requestMatchers(HttpMethod.GET, "/employee/code")
+                        .hasAnyAuthority("SCOPE_employee.read", "ADMIN", "HUMAN_RESOURCES")
                         .anyRequest().hasAnyAuthority("ADMIN", "HUMAN_RESOURCES"))
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter)));
