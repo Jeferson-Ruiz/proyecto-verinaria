@@ -32,6 +32,7 @@ public class EmployeeMapper {
                 ? Set.of()
                 : entity.getWorkSpaces();
         return new EmployeeResponseDto(entity.getId(),
+                entity.getCode(),
                 entity.getName(),
                 entity.getLastName(),
                 entity.getDocumentType(),

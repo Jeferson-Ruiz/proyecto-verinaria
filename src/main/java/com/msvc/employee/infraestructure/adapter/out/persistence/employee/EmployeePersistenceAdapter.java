@@ -6,6 +6,7 @@ import java.util.Set;
 import org.springframework.stereotype.Repository;
 import com.msvc.employee.domain.DocumentNumber;
 import com.msvc.employee.domain.Email;
+import com.msvc.employee.domain.EmployeeCode;
 import com.msvc.employee.domain.NormalizedText;
 import com.msvc.employee.domain.models.AcademicLevel;
 import com.msvc.employee.domain.models.DocumentType;
@@ -26,6 +27,7 @@ public class EmployeePersistenceAdapter implements EmployeeRepositoryPort {
     public Employee save(Employee employee) {
         EmployeeJpaEntity entity = new EmployeeJpaEntity();
         entity.setId(employee.getId());
+        entity.setEmplCode(employee.getCode().value());
         entity.setName(employee.getName().value());
         entity.setLastName(employee.getLastName().value());
         entity.setDocumentType(employee.getDocumentType().name());
@@ -79,9 +81,11 @@ public class EmployeePersistenceAdapter implements EmployeeRepositoryPort {
         Set<WorkSpace> workSpaces = employeeJpaEntity.getWorkSpaces() == null
                 ? Set.of()
                 : employeeJpaEntity.getWorkSpaces();
-
+                
+        EmployeeCode code = new EmployeeCode(employeeJpaEntity.getEmplCode());
         return new Employee(
                 employeeJpaEntity.getId(),
+                code,
                 new NormalizedText(employeeJpaEntity.getName()),
                 new NormalizedText(employeeJpaEntity.getLastName()),
                 DocumentType.valueOf(employeeJpaEntity.getDocumentType()),

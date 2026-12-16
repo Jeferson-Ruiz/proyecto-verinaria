@@ -30,6 +30,9 @@ public class EmployeeJpaEntity {
     @Column(name = "id_employee")
     private Long id;
 
+    @Column(name = "empl_code", unique = true)
+    private String emplCode;
+
     @Column(name = "empl_name", nullable = false, length = 50)
     private String name;
 

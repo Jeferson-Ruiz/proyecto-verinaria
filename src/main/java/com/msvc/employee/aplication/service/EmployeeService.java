@@ -9,6 +9,7 @@ import java.util.Set;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.msvc.employee.domain.Email;
+import com.msvc.employee.domain.EmployeeCode;
 import com.msvc.employee.domain.NormalizedText;
 import com.msvc.employee.domain.exception.EntityNotFoundException;
 import com.msvc.employee.domain.exception.InvalidWorkSpaceException;
@@ -46,6 +47,8 @@ public class EmployeeService implements EmployeeUseCase {
         employee.setActive(true);
         employee.setRegistrationDate(LocalDate.now());
         Employee employeeSave = employeeRepositoryPort.save(employee);
+        employeeSave.setCode(EmployeeCode.fromId(employeeSave.getId()));
+        employeeSave = employeeRepositoryPort.save(employeeSave);
 
         if (employeeSave.isSystemAccess()) {
             User user = userUseCase.createForEmployee(employeeSave.getId());
