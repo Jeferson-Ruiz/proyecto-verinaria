@@ -27,7 +27,7 @@ public class EmployeePersistenceAdapter implements EmployeeRepositoryPort {
     public Employee save(Employee employee) {
         EmployeeJpaEntity entity = new EmployeeJpaEntity();
         entity.setId(employee.getId());
-        entity.setCode(employee.getCode().value());
+        entity.setCode(employee.getCode() == null ? null : employee.getCode().value());
         entity.setName(employee.getName().value());
         entity.setLastName(employee.getLastName().value());
         entity.setDocumentType(employee.getDocumentType().name());
@@ -86,10 +86,13 @@ public class EmployeePersistenceAdapter implements EmployeeRepositoryPort {
         Set<WorkSpace> workSpaces = employeeJpaEntity.getWorkSpaces() == null
                 ? Set.of()
                 : employeeJpaEntity.getWorkSpaces();
+        EmployeeCode code = employeeJpaEntity.getCode() == null
+                ? null
+                : new EmployeeCode(employeeJpaEntity.getCode());
 
         return new Employee(
                 employeeJpaEntity.getId(),
-                new EmployeeCode(employeeJpaEntity.getCode()),
+                code,
                 new NormalizedText(employeeJpaEntity.getName()),
                 new NormalizedText(employeeJpaEntity.getLastName()),
                 DocumentType.valueOf(employeeJpaEntity.getDocumentType()),
