@@ -25,3 +25,5 @@ spring.security.oauth2.client.registration.auth-user-service.client-secret=${OAU
 spring.security.oauth2.client.registration.auth-user-service.authorization-grant-type=client_credentials
 spring.security.oauth2.client.registration.auth-user-service.scope=auth-user.write
 spring.security.oauth2.client.provider.auth-user-service.token-uri=${oauth.base-url}/oauth2/token
+
+eureka.client.service-url.defaultZone=${EUREKA_URI:http://localhost:8761/eureka/}
