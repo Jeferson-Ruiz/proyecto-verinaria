@@ -1,0 +1,45 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: msvc-gateway
+  security:
+    oauth2:
+      client:
+        registration:
+          gateway-client:
+            client-id: gateway-client
+            client-secret: ${SECRET:secret}
+            scope: openid,profile
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+        provider:
+          gateway-client:
+            issuer-uri: ${AUTH_SERVER_ISSURE_URI:http://localhost:8081}
+      resourceserver:
+        jwt:
+          issuer-uri: ${AUTH_SERVER_ISSURE_URI:http://localhost:8081}
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: employee
+              uri: lb://msvc-employee
+              predicates:
+                - Path=/employee/**
+              filters:
+                - AddRequestHeader=X-Gateway-Request, ${GATEWAY_SHARED_SECRET}
+                - TokenRelay
+            - id: healt
+              uri: lb://msvc-healt
+              predicates:
+                - Path=/consultation/**,/owner/**,/pet/**,/treatment/**
+              filters:
+                - AddRequestHeader=X-Gateway-Request, ${GATEWAY_SHARED_SECRET}
+                - TokenRelay
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
